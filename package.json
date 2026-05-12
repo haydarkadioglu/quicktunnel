@@ -1,0 +1,124 @@
+{
+  "name": "quick-tunnel",
+  "displayName": "Quick Tunnel",
+  "description": "Expose a local dev server with a temporary Quick Tunnel URL.",
+  "version": "0.0.1",
+  "publisher": "haydarkadioglu",
+  "license": "MIT",
+  "preview": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haydarkadioglu/quicktunnel.git"
+  },
+  "bugs": {
+    "url": "https://github.com/haydarkadioglu/quicktunnel/issues"
+  },
+  "homepage": "https://github.com/haydarkadioglu/quicktunnel#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "cloudflare",
+    "cloudflared",
+    "tunnel",
+    "localhost",
+    "preview",
+    "dev server",
+    "trycloudflare"
+  ],
+  "activationEvents": [
+    "onCommand:quickCloudflareTunnel.start",
+    "onCommand:quickCloudflareTunnel.stop",
+    "onCommand:quickCloudflareTunnel.status"
+  ],
+  "main": "./extension.js",
+  "icon": "icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "quickTunnel",
+          "title": "Quick Tunnel",
+          "icon": "icon.png"
+        }
+      ]
+    },
+    "views": {
+      "quickTunnel": [
+        {
+          "type": "webview",
+          "id": "quickTunnelView",
+          "name": "Tunnel Panel"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "quickCloudflareTunnel.start",
+        "title": "Quick Cloudflare Tunnel: Start"
+      },
+      {
+        "command": "quickCloudflareTunnel.stop",
+        "title": "Quick Cloudflare Tunnel: Stop"
+      },
+      {
+        "command": "quickCloudflareTunnel.status",
+        "title": "Quick Cloudflare Tunnel: Show Status"
+      }
+    ],
+    "configuration": {
+      "title": "Quick Cloudflare Tunnel",
+      "properties": {
+        "quickCloudflareTunnel.defaultPort": {
+          "type": "number",
+          "default": 5173,
+          "minimum": 1,
+          "maximum": 65535,
+          "description": "Default local port to expose."
+        },
+        "quickCloudflareTunnel.autoOpen": {
+          "type": "boolean",
+          "default": false,
+          "description": "Open the generated trycloudflare.com URL automatically when the tunnel is ready."
+        },
+        "quickCloudflareTunnel.protocol": {
+          "type": "string",
+          "enum": [
+            "http2",
+            "quic",
+            "auto"
+          ],
+          "default": "http2",
+          "description": "Cloudflared edge protocol. Use http2 if QUIC is blocked or unstable on your network."
+        }
+      }
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "quickCloudflareTunnel.start"
+        },
+        {
+          "command": "quickCloudflareTunnel.stop"
+        },
+        {
+          "command": "quickCloudflareTunnel.status"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run lint",
+    "lint": "node --check extension.js",
+    "package": "vsce package",
+    "publish:marketplace": "vsce publish",
+    "publish:openvsx": "npx ovsx publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.1",
+    "sharp": "^0.34.5"
+  }
+}
