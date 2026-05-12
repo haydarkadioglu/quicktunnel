@@ -1,5 +1,7 @@
 # Quick Tunnel
 
+QuickTunnel for VS Code.
+
 Instantly expose your local dev server with a public Cloudflare tunnel URL from VS Code.
 
 ## Quick Start

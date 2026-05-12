@@ -1,8 +1,8 @@
 {
   "name": "quick-tunnel",
   "displayName": "Quick Tunnel",
-  "description": "Expose a local dev server with a temporary Quick Tunnel URL.",
-  "version": "0.0.1",
+  "description": "Expose a local dev server with a temporary Quick Tunnel (QuickTunnel) URL.",
+  "version": "0.0.2",
   "publisher": "haydarkadioglu",
   "license": "MIT",
   "preview": true,
@@ -21,6 +21,8 @@
     "Other"
   ],
   "keywords": [
+    "quicktunnel",
+    "quick-tunnel",
     "cloudflare",
     "cloudflared",
     "tunnel",
@@ -42,7 +44,7 @@
         {
           "id": "quickTunnel",
           "title": "Quick Tunnel",
-          "icon": "icon.png"
+          "icon": "media/activity-icon.svg"
         }
       ]
     },
